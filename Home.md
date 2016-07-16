@@ -1,11 +1,26 @@
 # 又拍云SDK
 
 ## Url 作图接口
-
 ```php
 $delimiter = '!';
 $maker = new UrlImageMaker($url, $delimiter);
 $maker->fw(200)->scale(2);
+$url = $maker->getUrl();
+```
+
+使用缩略图版本
+```php
+$maker->setVersion('small');
+$url = $maker->getUrl();
+```
+
+使用水印
+```php
+$textMark = new TextWatermark();
+$textMark->setText('又拍云')->setAlign(ImageMaker::ALIGN_SOUTHEAST)->setFont(TextWatermark::FONT_SIMKAI);
+$imageMark = new ImageWatermark();
+$imageMark->setUrl('/water.png');
+$maker->setWatermark($textMark)->setWatermark($imageMark);
 $url = $maker->getUrl();
 ```
 
